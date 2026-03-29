@@ -1,0 +1,20 @@
+{
+  "name": "number-guessing-game",
+  "version": "1.0.0",
+  "description": "CLI number guessing game",
+  "homepage": "https://github.com/Rakkues/number-guessing-game#readme",
+  "bugs": {
+    "url": "https://github.com/Rakkues/number-guessing-game/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Rakkues/number-guessing-game.git"
+  },
+  "license": "ISC",
+  "author": "Rakkues",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}
