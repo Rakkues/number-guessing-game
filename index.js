@@ -15,19 +15,53 @@ const selection = await rl.question(
 let guessLimit;
 switch (selection) {
   case "1":
+    guessLimit = 10;
+    console.log();
     console.log("Great! You have selected the Easy difficulty level.");
     console.log("Let's start the game!");
     break;
   case "2":
     guessLimit = 5;
+    console.log();
     console.log("Great! You have selected the Medium difficulty level.");
     console.log("Let's start the game!");
     break;
   case "3":
     guessLimit = 3;
+    console.log();
     console.log("Great! You have selected the Hard difficulty level.");
-    console.log("Let's start the game!");
+    console.log("Let's start the game!\n");
     break;
 }
 
-rl.close();
+let attemptCount = 1;
+await guessLoop(randNumber, attemptCount);
+
+async function guessLoop(randNumber, attemptCount) {
+  const userGuess = await rl.question("Enter your guess: ");
+
+  if (attemptCount < guessLimit) {
+    if (Number(userGuess) === randNumber) {
+      console.log(
+        `Congratulations! You guessed the correct number in ${attemptCount} attempts`,
+      );
+      rl.close();
+    } else if (Number(userGuess) < randNumber) {
+      console.log(`Incorrect! The number is greater than ${userGuess}`);
+      console.log();
+
+      attemptCount++;
+      await guessLoop(randNumber, attemptCount);
+    } else if (Number(userGuess) > randNumber) {
+      console.log(`Incorrect! The number is less than ${userGuess}`);
+      console.log();
+
+      attemptCount++;
+      await guessLoop(randNumber, attemptCount);
+    }
+  } else {
+    console.log(`You failed to guess the number. The number was ${randNumber}`);
+    console.log();
+    rl.close();
+  }
+}
